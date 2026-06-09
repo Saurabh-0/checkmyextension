@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Audit Extension
-        uses: checkmyextension/audit-action@v1
+        uses: Saurabh-0/checkmyextension@v1
         with:
           api-key: ${{ secrets.CHECKMYEXTENSION_API_KEY }}
           manifest-path: manifest.json
@@ -58,7 +58,7 @@ jobs:
 ```yaml
 - name: Audit Extension
   id: audit
-  uses: checkmyextension/audit-action@v1
+  uses: Saurabh-0/checkmyextension@v1
   with:
     api-key: ${{ secrets.CHECKMYEXTENSION_API_KEY }}
 
