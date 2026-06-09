@@ -1,0 +1,46 @@
+name: 'CheckMyExtension Audit'
+description: 'Audit your Chrome/Firefox/Edge extension against store policies. Fails PR if score is below threshold.'
+author: 'CheckMyExtension'
+
+branding:
+  icon: 'shield'
+  color: 'purple'
+
+inputs:
+  api-key:
+    description: 'Your CheckMyExtension API key (get one at solvix.shaadimitra.in/dashboard)'
+    required: true
+  manifest-path:
+    description: 'Relative path to manifest.json from repo root'
+    required: false
+    default: 'manifest.json'
+  min-score:
+    description: 'Minimum audit score to pass (0–100). PR fails if score is below this.'
+    required: false
+    default: '80'
+  store:
+    description: 'Target store to validate against: chrome | firefox | edge | brave'
+    required: false
+    default: 'chrome'
+  fail-on-critical:
+    description: 'Fail the action if any CRITICAL violations are found, even if score >= min-score'
+    required: false
+    default: 'true'
+  post-comment:
+    description: 'Post a summary comment on the PR. Requires GITHUB_TOKEN env var.'
+    required: false
+    default: 'true'
+
+outputs:
+  score:
+    description: 'Audit score (0–100)'
+  status:
+    description: 'Compliance status: COMPLIANT | NEEDS_REVIEW | NON_COMPLIANT'
+  violations-count:
+    description: 'Total number of violations found'
+  critical-count:
+    description: 'Number of CRITICAL violations'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
